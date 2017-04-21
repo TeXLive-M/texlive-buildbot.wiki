@@ -11,13 +11,17 @@ sudo apt-get install buildbot-slave
 cd /var/lib/buildbot/slaves/
 sudo -u buildbot buildslave create-slave -r texlive build.contextgarden.net:9989 slavename pass
 # suboptimal
-sudo -u buildbot buildslave start /var/lib/buildbot/slaves/
+sudo -u buildbot buildslave start /var/lib/buildbot/slaves/texlive
 ```
 
 ### Packages
 
 ```
 buildbot-slave
+```
+
+```
+libx11-dev
 ```
 
 ## OpenBSD
