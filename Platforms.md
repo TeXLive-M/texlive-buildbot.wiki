@@ -2,6 +2,24 @@
 
 See http://ar.to/notes/buildbot
 
+## Debian
+
+### Setting up the buildbot
+
+```
+sudo apt-get install buildbot-slave
+cd /var/lib/buildbot/slaves/
+sudo -u buildbot buildslave create-slave -r texlive build.contextgarden.net:9989 slavename pass
+# suboptimal
+sudo -u buildbot buildslave start /var/lib/buildbot/slaves/
+```
+
+### Packages
+
+```
+buildbot-slave
+```
+
 ## OpenBSD
 
 ### Setting up the buildbot
@@ -18,7 +36,7 @@ $ sudo pkg_add py-buildslave-0.8.12p2
 
 ```
 cd /var/buildslave
-# buildslave create-slave -r . build.contextgarden.net:9989 openbsd6.0-amd64 pass
+# buildslave create-slave -r . build.contextgarden.net:9989 slavename pass
 chown -R _buildslave /var/buildslave
 ```
 
@@ -26,4 +44,16 @@ chown -R _buildslave /var/buildslave
 # see /etc/rc.d/buildslave
 rcctl enable buildslave
 rcctl start buildslave
+```
+
+### Packages
+
+for wget:
+```
+gperf-3.0.4p0
+```
+
+for TL:
+```
+texinfo-6.1
 ```
