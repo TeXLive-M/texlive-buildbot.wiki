@@ -21,7 +21,7 @@ buildbot-slave
 ```
 
 ```
-libx11-dev
+libx11-dev libxmu-dev libfontconfig1-dev libxaw7-dev
 ```
 
 ## OpenBSD
