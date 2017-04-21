@@ -61,3 +61,16 @@ for TL:
 ```
 texinfo-6.1
 ```
+
+C++11:
+```
+g++-4.9.3p9
+gcc-4.9.3p9
+```
+
+### Compilers
+
+```
+CC=egcc
+CXX=eg++
+```
