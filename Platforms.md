@@ -14,6 +14,11 @@ sudo -u buildbot buildslave create-slave -r texlive build.contextgarden.net:9989
 sudo -u buildbot buildslave start /var/lib/buildbot/slaves/texlive
 ```
 
+Uncomment `use-commit-times = yes` from
+```
+/var/lib/buildbot/.subversion/config
+```
+
 ### Packages
 
 ```
@@ -48,6 +53,11 @@ chown -R _buildslave /var/buildslave
 # see /etc/rc.d/buildslave
 rcctl enable buildslave
 rcctl start buildslave
+```
+
+Uncomment `use-commit-times = yes` from
+```
+/var/buildslave/.subversion/config
 ```
 
 ### Packages
