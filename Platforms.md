@@ -29,6 +29,25 @@ buildbot-slave
 libx11-dev libxmu-dev libfontconfig1-dev libxaw7-dev
 ```
 
+## FreeBSD
+
+### Setting up the buildbot
+
+The system already provides two packages: `buildbot` and `buildbot-slave`.
+
+```bash
+$ sudo pkg update 
+$ pkg search buildbot
+$ sudo pkg install buildbot-slave
+$ pkg info -l buildbot-slave
+```
+
+
+```
+/usr/local/etc/buildslave - default directory for slaves
+/usr/local/etc/rc.d/buildslave - configuration
+```
+
 ## OpenBSD
 
 ### Setting up the buildbot
