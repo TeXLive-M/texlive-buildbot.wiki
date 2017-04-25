@@ -29,6 +29,42 @@ buildbot-slave
 libx11-dev libxmu-dev libfontconfig1-dev libxaw7-dev
 ```
 
+### Using Systemd
+
+* https://falstaff.agner.ch/2015/01/16/starting-buildbot-using-systemd-service-unit/
+* http://twistedmatrix.com/documents/13.2.0/core/howto/systemd.html
+
+```
+$ cat /etc/systemd/system/buildbot-slave-texlive.service
+```
+```
+[Unit]
+Description=BuildBot slave for TeX Live
+After=network.target
+
+[Service]
+User=buildbot
+Group=buildbot
+Restart=always
+
+#Environment="PATH=..."
+WorkingDirectory=/var/lib/buildbot/slaves/texlive
+ExecStart=/usr/bin/twistd \
+	--no_save \
+	--nodaemon \
+	--pidfile= \
+	--python=buildbot.tac
+
+[Install]
+WantedBy=multi-user.target
+```
+
+* reload configuration: `sudo systemctl daemon-reload`
+* enable the service: `sudo systemctl enable buildbot-slave-texlive`
+* start the buildslave: `sudo systemctl start buildbot-slave-texlive`
+* ask about status: `systemctl status buildbot-slave-texlive`
+* see logs: `sudo journalctl -u buildbot-slave-texlive`
+
 ## FreeBSD
 
 ### Setting up the buildbot
