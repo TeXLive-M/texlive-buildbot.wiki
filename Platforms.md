@@ -117,6 +117,11 @@ Uncomment `use-commit-times = yes` from
 
 ### Packages
 
+for compression:
+```
+gtar-1.29
+```
+
 for wget:
 ```
 gperf-3.0.4p0
