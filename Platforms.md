@@ -117,9 +117,9 @@ Uncomment `use-commit-times = yes` from
 
 ### Packages
 
-for compression:
+various:
 ```
-gtar-1.29
+gmake gtar subversion
 ```
 
 for wget:
