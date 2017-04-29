@@ -119,7 +119,7 @@ Uncomment `use-commit-times = yes` from
 
 various:
 ```
-gmake gtar subversion
+gmake gtar subversion wget
 ```
 
 for wget:
