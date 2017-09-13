@@ -2,7 +2,7 @@
 
 See http://ar.to/notes/buildbot
 
-systemd: https://access.redhat.com/documentation/en-US/Red_Hat_Enterprise_Linux/7/html/System_Administrators_Guide/sect-Managing_Services_with_systemd-Unit_Files.html
+systemd: [](https://access.redhat.com/documentation/en-US/Red_Hat_Enterprise_Linux/7/html/System_Administrators_Guide/sect-Managing_Services_with_systemd-Unit_Files.html) [](https://falstaff.agner.ch/2015/01/16/starting-buildbot-using-systemd-service-unit/)
 
 ## Debian
 
