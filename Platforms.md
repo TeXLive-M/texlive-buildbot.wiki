@@ -84,6 +84,10 @@ $ pkg info -l buildbot-slave
 /usr/local/etc/rc.d/buildslave - configuration
 ```
 
+### Upgrade
+
+https://www.freebsd.org/releases/11.1R/installation.html#upgrade
+
 ## OpenBSD
 
 ### Setting up the buildbot
