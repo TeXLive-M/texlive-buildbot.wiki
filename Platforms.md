@@ -69,6 +69,19 @@ WantedBy=multi-user.target
 
 ## FreeBSD
 
+Installed:
+pkg
+sudo
+bash
+rsync
+subversion
+gmake
+gtar
+ca_root_nss
+fontconfig
+py-virtualenv
+wget
+
 ### Setting up the buildbot
 
 The system already provides two packages: `buildbot` and `buildbot-slave`.
@@ -76,13 +89,13 @@ The system already provides two packages: `buildbot` and `buildbot-slave`.
 ```bash
 $ sudo pkg update 
 $ pkg search buildbot
-$ sudo pkg install buildbot-slave
-$ pkg info -l buildbot-slave
+$ sudo pkg install buildbot-worker
+$ pkg info -l buildbot-worker
 ```
 
 
 ```
-/usr/local/etc/buildslave - default directory for slaves
+/home/buildbot - default directory for slaves
 /usr/local/etc/rc.d/buildslave - configuration
 ```
 
