@@ -2,6 +2,8 @@
 
 See http://ar.to/notes/buildbot
 
+systemd: https://access.redhat.com/documentation/en-US/Red_Hat_Enterprise_Linux/7/html/System_Administrators_Guide/sect-Managing_Services_with_systemd-Unit_Files.html
+
 ## Debian
 
 ### Setting up the buildbot
