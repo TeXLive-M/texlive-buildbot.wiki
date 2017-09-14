@@ -82,7 +82,7 @@ Installed:
 * wget
 * iconv
 * xorg-minimal
-* libX11
+* libX11, libXaw
 
 ### Setting up the buildbot
 install
