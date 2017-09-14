@@ -70,23 +70,25 @@ WantedBy=multi-user.target
 ## FreeBSD
 
 Installed:
-pkg
-sudo
-bash
-rsync
-subversion
-gmake
-gtar
-ca_root_nss
-fontconfig
-wget
-iconv
-xorg-minimal
+* pkg
+* sudo
+* bash
+* rsync
+* subversion
+* gmake
+* gtar
+* ca_root_nss
+* fontconfig
+* wget
+* iconv
+* xorg-minimal
+* libX11
 
 ### Setting up the buildbot
 install
 py-virtualenv
 
+```
 pw groupadd buildbot -g 1001
 pw useradd buildbot -g 1001 -u 1001 -d /home/buildbot -c Buildbot -s /usr/sbin/nologin
 sudo mkdir /home/buildbot
@@ -100,6 +102,7 @@ source /home/buildbot/virtualenv/bin/activate
 sudo pip install buildbot-slave
 sudo -u buildbot buildslave create-slave -r texlive build.contextgarden.net:9989 pragma-freebsd-amd64 passwordhere
 sudo -u buildbot buildslave start texlive
+```
 
 Note that the system provides `buildbot-worker` but it is too new.
 
@@ -114,6 +117,11 @@ $ pkg info -l buildbot-worker
 ```
 /home/buildbot - default directory for slaves
 /usr/local/etc/rc.d/buildslave - configuration
+```
+
+Ask which library provides a package
+```
+pkg which /usr/local/include/X11/Xlib.h
 ```
 
 ### Upgrade
