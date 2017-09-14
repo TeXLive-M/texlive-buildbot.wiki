@@ -79,12 +79,29 @@ gmake
 gtar
 ca_root_nss
 fontconfig
-py-virtualenv
 wget
+iconv
+xorg-minimal
 
 ### Setting up the buildbot
+install
+py-virtualenv
 
-The system already provides two packages: `buildbot` and `buildbot-slave`.
+pw groupadd buildbot -g 1001
+pw useradd buildbot -g 1001 -u 1001 -d /home/buildbot -c Buildbot -s /usr/sbin/nologin
+sudo mkdir /home/buildbot
+sudo chown buildbot:buildbot /home/buildbot
+passwd buildbot
+
+cd ~buildbot
+sudo virtualenv /home/buildbot/virtualenv
+source /home/buildbot/virtualenv/bin/activate
+#sudo pip install incremental # may be necessary?
+sudo pip install buildbot-slave
+sudo -u buildbot buildslave create-slave -r texlive build.contextgarden.net:9989 pragma-freebsd-amd64 passwordhere
+sudo -u buildbot buildslave start texlive
+
+Note that the system provides `buildbot-worker` but it is too new.
 
 ```bash
 $ sudo pkg update 
