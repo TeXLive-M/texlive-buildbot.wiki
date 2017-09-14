@@ -124,9 +124,10 @@ Ask which library provides a package
 pkg which /usr/local/include/X11/Xlib.h
 ```
 
-### Upgrade
+### pkg usage and upgrade
 
-https://www.freebsd.org/releases/11.1R/installation.html#upgrade
+* https://wiki.freebsd.org/PkgPrimer
+* https://www.freebsd.org/releases/11.1R/installation.html#upgrade
 
 ## OpenBSD
 
