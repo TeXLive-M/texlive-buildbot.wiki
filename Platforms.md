@@ -189,3 +189,11 @@ gcc-4.9.3p9
 CC=egcc
 CXX=eg++
 ```
+
+## MSYS2
+
+* https://github.com/Alexpux/MSYS2-packages/issues/832
+```
+pacman -S base-devel --needed
+# select diffutils
+```
