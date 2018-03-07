@@ -107,7 +107,8 @@ sudo -u buildbot buildslave start texlive
 Note that the system provides `buildbot-worker` but it is too new.
 
 ```bash
-$ sudo pkg update 
+$ sudo pkg update
+$ sudo pkg upgrade
 $ pkg search buildbot
 $ sudo pkg install buildbot-worker
 $ pkg info -l buildbot-worker
