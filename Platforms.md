@@ -141,6 +141,7 @@ buildbot_slave_texlive_gid="buildbot"
 . /etc/rc.subr
 
 export PATH=${PATH}:/usr/local/bin
+export HOME=/home/buildbot
 
 name=buildbot_slave
 desc="Buildbot Buildworker"
