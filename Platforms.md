@@ -232,6 +232,12 @@ pkg which /usr/local/include/X11/Xlib.h
 * https://wiki.freebsd.org/PkgPrimer
 * https://www.freebsd.org/releases/11.2R/installation.html#upgrade
 
+```
+pkg upgrade
+freebsd-update fetch
+freebsd-update install
+```
+
 ## OpenBSD
 
 ### Setting up the buildbot
