@@ -248,6 +248,9 @@ The system already provides two packages: `py-buildbot` and `py-buildslave`.
 $ pkg_info -Q buildslave
 py-buildslave-0.8.12p2
 $ sudo pkg_add py-buildslave-0.8.12p2
+
+# on newer systems
+$ sudo pkg_add buildbot-worker
 ```
 
 (To uninstall a package: `pkg_delete py-buildslave-0.8.12p2`)
