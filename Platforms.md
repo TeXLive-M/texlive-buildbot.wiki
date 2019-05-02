@@ -306,8 +306,11 @@ CC=egcc
 CXX=eg++
 ```
 
-### Apply security patches
+### Updates
 ```
+# update
+pkg_add -u
+# apply security patches
 syspatch
 ```
 
