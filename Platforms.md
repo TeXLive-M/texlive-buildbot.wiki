@@ -299,6 +299,11 @@ CC=egcc
 CXX=eg++
 ```
 
+### Apply security patches
+```
+syspatch
+```
+
 ## macOS
 
 Install the buildbot slave via MacPorts:
