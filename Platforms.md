@@ -265,6 +265,10 @@ chown -R _buildslave /var/buildslave
 # see /etc/rc.d/buildslave
 rcctl enable buildslave
 rcctl start buildslave
+
+# see /etc/rc.d/buildbot_worker
+rcctl enable buildbot_worker
+rcctl start buildbot_worker
 ```
 
 Uncomment `use-commit-times = yes` from
