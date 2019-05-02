@@ -230,7 +230,7 @@ pkg which /usr/local/include/X11/Xlib.h
 ### pkg usage and upgrade
 
 * https://wiki.freebsd.org/PkgPrimer
-* https://www.freebsd.org/releases/11.2R/installation.html#upgrade
+* https://www.freebsd.org/releases/12.0R/installation.html#upgrade
 
 ```
 pkg upgrade
