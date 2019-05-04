@@ -5,7 +5,6 @@
 
 ## New builders
 
-* pplib
 * texlive
 
 ## Schedulers
