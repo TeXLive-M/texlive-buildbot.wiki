@@ -24,5 +24,8 @@
 
 * Finish CMake for luametatex
 
-## User interface
+## Server
 
+* Set up [HTTP/2](https://httpd.apache.org/docs/2.4/howto/http2.html)
+
+## User interface
