@@ -9,11 +9,11 @@ systemd: [1](https://access.redhat.com/documentation/en-US/Red_Hat_Enterprise_Li
 ### Setting up the buildbot
 
 ```
-sudo apt-get install buildbot-slave
-cd /var/lib/buildbot/slaves/
-sudo -u buildbot buildslave create-slave -r texlive build.contextgarden.net:9989 slavename pass
+sudo apt-get install buildbot-worker
+cd /var/lib/buildbot/workers/
+sudo -u buildbot buildbot-worker create-worker -r texlive build.contextgarden.net:9989 workername pass
 # suboptimal
-sudo -u buildbot buildslave start /var/lib/buildbot/slaves/texlive
+sudo -u buildbot buildbot-worker start /var/lib/buildbot/workers/texlive
 ```
 
 Uncomment `use-commit-times = yes` from
@@ -24,7 +24,7 @@ Uncomment `use-commit-times = yes` from
 ### Packages
 
 ```
-buildbot-slave
+buildbot-worker
 ```
 
 ```
@@ -37,11 +37,11 @@ libx11-dev libxmu-dev libfontconfig1-dev libxaw7-dev
 * http://twistedmatrix.com/documents/13.2.0/core/howto/systemd.html
 
 ```
-$ cat /etc/systemd/system/buildbot-slave-texlive.service
+$ cat /etc/systemd/system/buildbot-worker-texlive.service
 ```
 ```
 [Unit]
-Description=BuildBot slave for TeX Live
+Description=BuildBot worker for TeX Live
 After=network.target
 
 [Service]
@@ -49,12 +49,11 @@ User=buildbot
 Group=buildbot
 Restart=always
 
+WorkingDirectory=/var/lib/buildbot/workers/texlive
 #Environment="PATH=..."
-WorkingDirectory=/var/lib/buildbot/slaves/texlive
-ExecStart=/usr/bin/twistd \
-	--no_save \
+ExecStart=/usr/bin/twistd3 \
 	--nodaemon \
-	--pidfile= \
+	--pidfile=twistd.pid \
 	--python=buildbot.tac
 
 [Install]
@@ -62,10 +61,10 @@ WantedBy=multi-user.target
 ```
 
 * reload configuration: `sudo systemctl daemon-reload`
-* enable the service: `sudo systemctl enable buildbot-slave-texlive`
-* start the buildslave: `sudo systemctl start buildbot-slave-texlive`
-* ask about status: `systemctl status buildbot-slave-texlive`
-* see logs: `sudo journalctl -u buildbot-slave-texlive`
+* enable the service: `sudo systemctl enable buildbot-worker-texlive`
+* start the buildslave: `sudo systemctl start buildbot-worker-texlive`
+* ask about status: `systemctl status buildbot-worker-texlive`
+* see logs: `sudo journalctl -u buildbot-worker-texlive`
 
 ## FreeBSD
 
