@@ -315,27 +315,28 @@ syspatch
 
 ## macOS
 
-Install the buildbot slave via MacPorts:
+Install the buildbot worker via MacPorts:
 ```
-sudo port install buildbot-slave
+sudo port install buildbot-worker
 mkdir -p /opt/buildbot/slaves/texlive
+sudo chown -R buildbot:buildbot /opt/buildbot
 cd /opt/buildbot/slaves/texlive
-sudo -u buildbot buildslave create-slave -r . build.contextgarden.net:9989 slavename pass
+sudo -u buildbot buildbot-worker create-worker -r . build.contextgarden.net:9989 slavename pass
 ```
 
 Read the installation notes:
 ```
-port notes buildbot-slave
-buildbot-slave has the following notes:
-  An example launchd plist file is available in /opt/local/share/buildbot-slave. After you have created your build slave, edit the WorkingDirectory field to
-  appropriate values. As the root user, copy it to /Library/LaunchDaemons and instruct launchd to run it with:
+$ port notes buildbot-worker
+buildbot-worker has the following notes:
+  An example launchd plist file is available in /opt/local/share/buildbot-worker. After you have created your build slave, copy the plist to /Library/LaunchDaemons (as root) and edit the
+  WorkingDirectory field as needed. Then instruct launchd to run it with:
   
   sudo launchctl load -w /Library/LaunchDaemons/your.plist.name
 ```
 
 and then:
 ```
-$ cat /Library/LaunchDaemons/org.macports.buildslave.texlive.plist
+$ cat /Library/LaunchDaemons/org.macports.buildworker.texlive.plist 
 <?xml version="1.0" encoding="UTF-8"?>
 <!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
 <plist version="1.0">
@@ -348,10 +349,10 @@ $ cat /Library/LaunchDaemons/org.macports.buildslave.texlive.plist
 		<string>/opt/local/bin:/usr/local/bin:/sbin:/usr/sbin:/bin:/usr/bin</string>
 	</dict>
 	<key>Label</key>
-	<string>org.macports.buildslave.texlive</string>
+	<string>org.macports.buildworker.texlive</string>
 	<key>ProgramArguments</key>
 	<array>
-		<string>/opt/local/bin/twistd-2.7</string>
+		<string>/opt/local/bin/twistd-3.7</string>
 		<string>--nodaemon</string>
 		<string>--no_save</string>
 		<string>--python=buildbot.tac</string>
@@ -362,7 +363,7 @@ $ cat /Library/LaunchDaemons/org.macports.buildslave.texlive.plist
 	<key>UserName</key>
 	<string>buildbot</string>
 	<key>WorkingDirectory</key>
-	<string>/opt/buildbot/slaves/texlive</string>
+	<string>/opt/buildbot/workers/texlive</string>
 	<key>KeepAlive</key>
 	<dict>
 		<key>SuccessfulExit</key>
@@ -373,8 +374,8 @@ $ cat /Library/LaunchDaemons/org.macports.buildslave.texlive.plist
 ```
 
 ```
-sudo launchctl load -w /Library/LaunchDaemons/org.macports.buildslave.texlive.plist
-sudo launchctl start org.macports.buildslave.texlive
+sudo launchctl load -w /Library/LaunchDaemons/org.macports.buildworker.texlive.plist
+sudo launchctl start org.macports.buildworker.texlive
 ```
 
 ## MSYS2
