@@ -318,9 +318,9 @@ syspatch
 Install the buildbot worker via MacPorts:
 ```
 sudo port install buildbot-worker
-mkdir -p /opt/buildbot/slaves/texlive
+mkdir -p /opt/buildbot/workers/texlive
 sudo chown -R buildbot:buildbot /opt/buildbot
-cd /opt/buildbot/slaves/texlive
+cd /opt/buildbot/workers/texlive
 sudo -u buildbot buildbot-worker create-worker -r . build.contextgarden.net:9989 slavename pass
 ```
 
