@@ -116,35 +116,31 @@ $ pkg info -l buildbot-worker
 
 ```
 /home/buildbot - default directory for slaves
-/usr/local/etc/rc.d/buildslave - configuration
+/usr/local/etc/rc.d/buildbot-worker - configuration
 ```
 
 ### service
 
 ```
-sudo service buildbot_slave start
+sudo service buildbot-worker start
 ```
 
 ```
-cat /usr/local/etc/rc.d/buildbot_slave
+cat /usr/local/etc/rc.d/buildbot-worker
 
 #!/bin/sh
 
-buildbot_slave_profiles="texlive"
-#
-buildbot_slave_texlive_enable="YES"
-buildbot_slave_texlive_basedir="/home/buildbot/texlive"
-buildbot_slave_texlive_uid="buildbot"
-buildbot_slave_texlive_gid="buildbot"
+buildbot_worker_profiles="texlive"
+buildbot_worker_texlive_enable="YES"
+buildbot_worker_texlive_basedir="/usr/home/buildbot/texlive"
 
 . /etc/rc.subr
 
 export PATH=${PATH}:/usr/local/bin
-export HOME=/home/buildbot
 
-name=buildbot_slave
+name=buildbot_worker
 desc="Buildbot Buildworker"
-rcvar=buildbot_slave_enable
+rcvar=buildbot_worker_enable
 
 load_rc_config ${name}
 
@@ -155,32 +151,32 @@ eval ": \${${name}_uid:=\"buildbot\"}"
 eval ": \${${name}_gid:=\"buildbot\"}"
 eval ": \${${name}_basedir:=\"/usr/local/etc/${name}\"}"
 
-command="/home/buildbot/virtualenv/bin/twistd"
-command_interpreter="/home/buildbot/virtualenv/bin/python2.7"
-pidfile="${buildbot_slave_basedir}/twistd.pid"
+command="/usr/local/bin/twistd-3.6"
+command_interpreter="/usr/local/bin/python3.6"
+pidfile="${buildbot_worker_basedir}/twistd.pid"
 
 	# A specific profile is specified in the command
 	if [ -n "$2" ]; then
 		profile="$2"
 		# Override defaults with profile-specific values
-		if [ -n "${buildbot_slave_profiles}" ]; then
-			eval buildbot_slave_enable="\${buildbot_slave_${profile}_enable:-${buildbot_slave_enable}}"
-			eval buildbot_slave_flags="\${buildbot_slave_${profile}_flags:-${buildbot_slave_flags}}"
-			eval buildbot_slave_uid="\${buildbot_slave_${profile}_uid:-${buildbot_slave_uid}}"
-			eval buildbot_slave_gid="\${buildbot_slave_${profile}_gid:-${buildbot_slave_gid}}"
-			eval buildbot_slave_basedir="\${buildbot_slave_${profile}_basedir:-${buildbot_slave_basedir}}"
-			eval pidfile="\${buildbot_slave_${profile}_basedir:-${buildbot_slave_basedir}}/twistd.pid"
+		if [ -n "${buildbot_worker_profiles}" ]; then
+			eval buildbot_worker_enable="\${buildbot_worker_${profile}_enable:-${buildbot_worker_enable}}"
+			eval buildbot_worker_flags="\${buildbot_worker_${profile}_flags:-${buildbot_worker_flags}}"
+			eval buildbot_worker_uid="\${buildbot_worker_${profile}_uid:-${buildbot_worker_uid}}"
+			eval buildbot_worker_gid="\${buildbot_worker_${profile}_gid:-${buildbot_worker_gid}}"
+			eval buildbot_worker_basedir="\${buildbot_worker_${profile}_basedir:-${buildbot_worker_basedir}}"
+			eval pidfile="\${buildbot_worker_${profile}_basedir:-${buildbot_worker_basedir}}/twistd.pid"
 		else
-			echo "/usr/local/etc/rc.d/${name}: extra argument ignored"
+			echo "$0: extra argument ignored"
 		fi
 	# A specific profile is not in the command
 	else
 		# Check if any profiles are defined
-		if [ -n "$1" -a -n "${buildbot_slave_profiles}" ]; then
+		if [ -n "$1" -a -n "${buildbot_worker_profiles}" ]; then
 			# Loop through them
-			for profile in ${buildbot_slave_profiles}; do
-				eval _enable="\${buildbot_slave_${profile}_enable}"
-				case "${_enable:-${buildbot_slave_enable}}" in
+			for profile in ${buildbot_worker_profiles}; do
+				eval _enable="\${buildbot_worker_${profile}_enable}"
+				case "${_enable:-${buildbot_worker_enable}}" in
 				[Nn][Oo]|[Ff][Aa][Ll][Ss][Ee]|[Oo][Ff][Ff]|0)
 					continue
 					;;
@@ -188,19 +184,19 @@ pidfile="${buildbot_slave_basedir}/twistd.pid"
 					;;
 				*)
 					if test -z "$_enable"; then
-						_var=buildbot_slave_enable
+						_var=buildbot_worker_enable
 					else
-						_var=buildbot_slave_"${profile}"_enable
+						_var=buildbot_worker_"${profile}"_enable
 					fi
 					warn "Bad value" \
-					    "'${_enable:-${buildbot_slave_enable}}'" \
+					    "'${_enable:-${buildbot_worker_enable}}'" \
 					    "for ${_var}. " \
 					    "Profile ${profile} skipped."
 					continue
 					;;
 				esac
 				echo "===> ${name} profile: ${profile}"
-				if /usr/local/etc/rc.d/${name} $1 ${profile}; then
+				if $0 $1 ${profile}; then
 					success="${profile} ${success:-}"
 				else
 					failed="${profile} (${retcode}) ${failed:-}"
@@ -213,9 +209,9 @@ pidfile="${buildbot_slave_basedir}/twistd.pid"
 
 # run_rc_command would send ${name}_flags as parameters to $command (daemon)
 # This ensures they are actually passed to fcgiwrap instead.
-actual_buildbot_slave_flags="${buildbot_slave_flags}"
-buildbot_slave_flags=""
-command_args="--uid=${buildbot_slave_uid} --gid=${buildbot_slave_gid} --pidfile=${pidfile} --python=${buildbot_slave_basedir}/buildbot.tac ${actual_buildbot_slave_flags}"
+actual_buildbot_worker_flags="${buildbot_worker_flags}"
+buildbot_worker_flags=""
+command_args="--uid=${buildbot_worker_uid} --gid=${buildbot_worker_gid} --pidfile=${pidfile} --python=${buildbot_worker_basedir}/buildbot.tac ${actual_buildbot_worker_flags}"
 run_rc_command "$1"
 ```
 
