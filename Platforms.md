@@ -237,30 +237,25 @@ freebsd-update install
 
 ### Setting up the buildbot
 
-The system already provides two packages: `py-buildbot` and `py-buildslave`.
+The system already provides two packages: `buildbot` and `buildbot-worker`.
 
 ```bash
-$ pkg_info -Q buildslave
-py-buildslave-0.8.12p2
-$ sudo pkg_add py-buildslave-0.8.12p2
-
-# on newer systems
+$ pkg_info -Q buildbot
+buildbot-2.4.1
+buildbot-worker-2.4.1
+...
 $ sudo pkg_add buildbot-worker
 ```
 
-(To uninstall a package: `pkg_delete py-buildslave-0.8.12p2`)
+(To uninstall a package: `pkg_delete buildbot-worker`)
 
 ```
 cd /var/buildslave
-# buildslave create-slave -r . build.contextgarden.net:9989 slavename pass
+# buildbot-worker create-worker -r . build.contextgarden.net:9989 workernamename pass
 chown -R _buildslave /var/buildslave
 ```
 
 ```
-# see /etc/rc.d/buildslave
-rcctl enable buildslave
-rcctl start buildslave
-
 # see /etc/rc.d/buildbot_worker
 rcctl enable buildbot_worker
 rcctl start buildbot_worker
@@ -304,7 +299,7 @@ CXX=eg++
 ### Updates
 ```
 # update
-pkg_add -u
+pkg_add -uvi
 # apply security patches
 syspatch
 ```
