@@ -343,7 +343,7 @@ $ cat /Library/LaunchDaemons/org.macports.buildworker.texlive.plist
 	<string>org.macports.buildworker.texlive</string>
 	<key>ProgramArguments</key>
 	<array>
-		<string>/opt/local/bin/twistd-3.7</string>
+		<string>/opt/local/bin/twistd-3.8</string>
 		<string>--nodaemon</string>
 		<string>--no_save</string>
 		<string>--python=buildbot.tac</string>
