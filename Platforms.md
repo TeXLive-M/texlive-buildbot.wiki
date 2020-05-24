@@ -66,6 +66,121 @@ WantedBy=multi-user.target
 * ask about status: `systemctl status buildbot-worker-texlive`
 * see logs: `sudo journalctl -u buildbot-worker-texlive`
 
+## Alpine Linux
+
+### Basic package management
+```bash
+$ apk update
+$ apk upgrade
+```
+
+### Setup buildbot
+
+```
+sudo mkdir -p /var/lib/buildbot_worker
+sudo mkdir -p /var/log/buildbot_worker
+sudo chown buildbot:buildbot /var/lib/buildbot_worker
+sudo chown buildbot:buildbot /var/log/buildbot_worker
+# ...
+```
+
+
+### Init system
+* https://wiki.alpinelinux.org/wiki/Alpine_Linux_Init_System
+* https://wiki.alpinelinux.org/wiki/Writing_Init_Scripts
+* From https://gitweb.gentoo.org/repo/gentoo.git/tree/dev-util/buildbot-worker/
+
+```bash
+$ cat /etc/conf.d/buildbot_worker
+# Path to the build slave's basedir.
+BASEDIR="/var/lib/buildbot_worker"
+
+# User account for the buildslave.
+# The basedir should be owned by this user.
+USERNAME="buildbot"
+
+# Extra options passed to twistd.
+TWISTD_OPTS=""
+
+# Optional specific python version to run in
+# (if not the system default version)
+# ie: RUNTIME_PYTHON="/usr/bin/python2.7"
+RUNTIME_PYTHON="/home/buildbot/install/bin/python3.8"
+RUNTIME_TWISTD="/home/buildbot/install/bin/twistd"
+```
+```bash
+$ cat /etc/init.d/buildbot_worker
+#!/sbin/openrc-run
+# Copyright 1999-2017 Gentoo Foundation
+# Distributed under the terms of the GNU General Public License v2
+
+BUILDWORKER_NAME=${RC_SVCNAME:16}
+BUILDWORKER_PATH="${BASEDIR}/${BUILDWORKER_NAME}"
+depend() {
+	need net
+}
+
+checkconfig() {
+	if [ -z "${BUILDWORKER_NAME}" ]; then
+		eerror "Buildbot-worker name not defined. Please link buildbot_worker.foo to this file to start the buildbot_worker with the name \"foo\"."
+		return 1
+	fi
+	if [ -z "${BASEDIR}" ]; then
+		eerror "BASEDIR not set"
+		return 1
+	fi
+	if [ -z "${USERNAME}" ]; then
+		eerror "USERNAME not set"
+		return 1
+	fi
+	if [ ! -d "${BUILDWORKER_PATH}" ]; then
+		eerror "${BUILDWORKER_PATH} is not a directory"
+		return 1
+	fi
+	if [ ! -e "${BUILDWORKER_PATH}/buildbot.tac" ]; then
+		eerror "${BUILDWORKER_PATH} does not contain buildbot.tac"
+		return 1
+	fi
+	if [ ! -e "${RUNTIME_PYTHON}" ]; then
+		RUNTIME_PYTHON="/usr/bin/python"
+	fi
+	if [ ! -e "${RUNTIME_TWISTD}" ]; then
+		RUNTIME_PYTHON="/usr/bin/twistd"
+	fi
+}
+
+start() {
+	checkconfig || return 1
+	ebegin "Starting buildbot-worker in ${BUILDWORKER_PATH}"
+	# We set HOME here to make something valid show up in the env of child
+	# processes spawned by the buildbot-worker.
+	start-stop-daemon --start -u "${USERNAME}" \
+		--pidfile "${BUILDWORKER_PATH}/buildbot_worker.pid" \
+		--env HOME="${BUILDWORKER_PATH}" \
+		--exec "${RUNTIME_PYTHON}" -- "${RUNTIME_TWISTD}" \
+		--no_save \
+		--logfile="${BUILDWORKER_PATH}/twistd.log" \
+		--pidfile="${BUILDWORKER_PATH}/buildbot_worker.pid" \
+		--python="${BUILDWORKER_PATH}/buildbot.tac"
+	eend $?
+}
+
+stop() {
+	ebegin "Stopping buildbot-worker in ${BUILDWORKER_PATH}"
+	start-stop-daemon --stop --pidfile "${BUILDWORKER_PATH}/buildbot_worker.pid"
+	eend $?
+}
+```
+
+```bash
+sudo ln -s buildbot_worker buildbot_worker.texlive
+```
+
+```bash
+sudo rc-update add buildbot_worker.texlive default
+sudo /etc/init.d/buildbot_worker.texlive start
+```
+
 ## FreeBSD
 
 Installed:
