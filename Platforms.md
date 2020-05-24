@@ -266,8 +266,8 @@ eval ": \${${name}_uid:=\"buildbot\"}"
 eval ": \${${name}_gid:=\"buildbot\"}"
 eval ": \${${name}_basedir:=\"/usr/local/etc/${name}\"}"
 
-command="/usr/local/bin/twistd-3.6"
-command_interpreter="/usr/local/bin/python3.6"
+command="/usr/local/bin/twistd-3.7"
+command_interpreter="/usr/local/bin/python3.7"
 pidfile="${buildbot_worker_basedir}/twistd.pid"
 
 	# A specific profile is specified in the command
