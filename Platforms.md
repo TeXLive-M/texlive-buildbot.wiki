@@ -365,9 +365,10 @@ $ sudo pkg_add buildbot-worker
 (To uninstall a package: `pkg_delete buildbot-worker`)
 
 ```
-cd /var/buildslave
-# buildbot-worker create-worker -r . build.contextgarden.net:9989 workernamename pass
-chown -R _buildslave /var/buildslave
+sudo mkdir -p /home/buildbot/workers/texlive
+sudo chown -R _buildslave:_buildslave /home/buildbot
+cd /home/buildbot/workers/texlive
+sudo -u _buildslave buildbot-worker create-worker -r . build.contextgarden.net:9989 workernamename pass
 ```
 
 ```
@@ -386,6 +387,7 @@ Uncomment `use-commit-times = yes` from
 various:
 ```
 pkg_add sudo vim
+visudo
 pkg_add wget git subversion rsync cmake ninja gmake gtar buildbot-worker
 ```
 
