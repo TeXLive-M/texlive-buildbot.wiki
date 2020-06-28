@@ -385,30 +385,8 @@ Uncomment `use-commit-times = yes` from
 
 various:
 ```
-gmake gtar subversion wget
-```
-
-for wget:
-```
-gperf-3.0.4p0
-```
-
-for TL:
-```
-texinfo-6.1
-```
-
-C++11:
-```
-g++-4.9.3p9
-gcc-4.9.3p9
-```
-
-### Compilers
-
-```
-CC=egcc
-CXX=eg++
+pkg_add sudo vim
+pkg_add wget git subversion rsync cmake ninja gmake gtar buildbot-worker
 ```
 
 ### Updates
