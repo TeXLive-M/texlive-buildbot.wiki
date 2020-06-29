@@ -388,7 +388,7 @@ various:
 ```
 pkg_add sudo vim
 visudo
-pkg_add wget git subversion rsync cmake ninja gmake gtar buildbot-worker
+pkg_add wget git subversion rsync cmake ninja gmake gtar buildbot-worker bash
 ```
 
 ### Updates
