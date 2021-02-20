@@ -183,51 +183,35 @@ sudo /etc/init.d/buildbot_worker.texlive start
 
 ## FreeBSD
 
-Installed:
-* pkg
-* sudo
-* bash
-* rsync
-* subversion
-* gmake
-* gtar
-* ca_root_nss
-* fontconfig
-* wget
-* iconv
-* xorg-minimal
-* libX11, libXaw
+Install packages:
+```bash
+pkg install \
+	sudo bash wget ca_root_nss \
+	rsync subversion git \
+	cmake gmake gtar ninja \
+	fontconfig iconv xorg-minimal libX11 libXaw \
+	py37-buildbot-worker
+```
 
 ### Setting up the buildbot
-install
-py-virtualenv
 
 ```
 pw groupadd buildbot -g 1001
 pw useradd buildbot -g 1001 -u 1001 -d /home/buildbot -c Buildbot -s /usr/sbin/nologin
 sudo mkdir /home/buildbot
 sudo chown buildbot:buildbot /home/buildbot
-passwd buildbot
 
-cd ~buildbot
-sudo virtualenv /home/buildbot/virtualenv
-source /home/buildbot/virtualenv/bin/activate
-#sudo pip install incremental # may be necessary?
-sudo pip install buildbot-slave
-sudo -u buildbot buildslave create-slave -r texlive build.contextgarden.net:9989 pragma-freebsd-amd64 passwordhere
-sudo -u buildbot buildslave start texlive
+cd /home/buildbot
+sudo -u buildbot buildbot-worker create-worker -r texlive build.contextgarden.net:9989 pragma-freebsd-amd64 passwordhere
 ```
-
-Note that the system provides `buildbot-worker` but it is too new.
 
 ```bash
 $ sudo pkg update
 $ sudo pkg upgrade
-$ pkg search buildbot
-$ sudo pkg install buildbot-worker
-$ pkg info -l buildbot-worker
+$ pkg search <package>
+$ sudo pkg install <package>
+$ pkg info -l <package>
 ```
-
 
 ```
 /home/buildbot - default directory for slaves
@@ -248,6 +232,8 @@ cat /usr/local/etc/rc.d/buildbot-worker
 buildbot_worker_profiles="texlive"
 buildbot_worker_texlive_enable="YES"
 buildbot_worker_texlive_basedir="/usr/home/buildbot/texlive"
+buildbot_worker_texlive_uid="buildbot"
+buildbot_worker_texlive_gid="buildbot"
 
 . /etc/rc.subr
 
