@@ -188,7 +188,7 @@ Install packages:
 pkg install \
 	sudo bash wget ca_root_nss \
 	rsync subversion git \
-	cmake gmake gtar ninja \
+	gtar gmake cmake ninja pkgconf \
 	fontconfig iconv xorg-minimal libX11 libXaw \
 	py37-buildbot-worker
 ```
