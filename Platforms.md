@@ -450,6 +450,12 @@ sudo launchctl load -w /Library/LaunchDaemons/org.macports.buildworker.texlive.p
 sudo launchctl start org.macports.buildworker.texlive
 ```
 
+If troubleshooting is needed, use
+```
+tail -f /var/log/system.log
+```
+to show the logs.
+
 ## MSYS2
 
 * https://github.com/Alexpux/MSYS2-packages/issues/832
