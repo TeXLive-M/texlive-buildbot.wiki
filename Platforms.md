@@ -391,6 +391,8 @@ https://www.openbsd.org/faq/upgrade69.html
 
 ```
 sysupgrade
+sysmerge
+pkg_add -u
 ```
 
 ## Change hostename
