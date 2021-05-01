@@ -385,6 +385,22 @@ pkg_add -uvi
 syspatch
 ```
 
+### Upgrade to a newer version
+
+https://www.openbsd.org/faq/upgrade69.html
+
+```
+sysupgrade
+```
+
+## Change hostename
+```
+# edit
+vi /etc/myname
+# to make the changes take effect without rebooting
+hostname openbsd-amd64-6.9
+```
+
 ## macOS
 
 Install the buildbot worker via MacPorts:
