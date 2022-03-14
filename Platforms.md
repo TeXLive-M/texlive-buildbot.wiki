@@ -442,11 +442,11 @@ $ cat /Library/LaunchDaemons/org.macports.buildworker.texlive.plist
 	<string>org.macports.buildworker.texlive</string>
 	<key>ProgramArguments</key>
 	<array>
-		<string>/opt/local/bin/twistd-3.8</string>
+		<string>/opt/local/bin/twistd-3.10</string>
 		<string>--nodaemon</string>
 		<string>--no_save</string>
 		<string>--python=buildbot.tac</string>
-		<string>--pidfile=buildslave.pid</string>
+		<string>--pidfile=twistd.pid</string>
 	</array>
 	<key>RunAtLoad</key>
 	<true/>
