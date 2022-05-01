@@ -387,7 +387,7 @@ syspatch
 
 ### Upgrade to a newer version
 
-https://www.openbsd.org/faq/upgrade69.html
+https://www.openbsd.org/faq/upgrade71.html
 
 ```
 sysupgrade
