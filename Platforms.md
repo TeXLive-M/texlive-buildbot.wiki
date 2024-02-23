@@ -395,12 +395,36 @@ sysmerge
 pkg_add -u
 ```
 
-## Change hostename
+### Change hostname
 ```
 # edit
 vi /etc/myname
 # to make the changes take effect without rebooting
 hostname openbsd-amd64-6.9
+```
+
+## NetBSD
+
+Setting up the packages:
+```
+export PATH="/usr/pkg/sbin:/usr/pkg/bin:$PATH"
+export PKG_PATH="http://ftp.netbsd.org/pub/pkgsrc/packages/NetBSD/amd64/9.3/All/"
+pkg_add -v pkgin
+```
+
+Finding a package:
+```
+pkgin search buildbot
+```
+
+Install dependencies for our builds:
+```
+pkgin install mozilla-rootcerts-openssl clang cmake git subversion ninja-build py312-buildbot-worker
+```
+
+Upgrade packages:
+```
+pkgin upgrade
 ```
 
 ## macOS
