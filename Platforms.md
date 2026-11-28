@@ -511,3 +511,9 @@ pacman -S base-devel --needed
 ```
 python -m pip install buildbot-worker pywin32
 ```
+```
+python -m pip show -f pywin32 # to find Scripts\pywin32_postinstall.py
+python <path-to>\Scripts\pywin32_postinstall.py -install
+```
+
+https://docs.buildbot.net/3.8.0/manual/installation/misc.html#launching-worker-as-windows-service
