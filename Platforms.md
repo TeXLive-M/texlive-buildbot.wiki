@@ -505,3 +505,9 @@ to show the logs.
 pacman -S base-devel --needed
 # select diffutils
 ```
+
+## Windows
+
+```
+python -m pip install buildbot-worker pywin32
+```
